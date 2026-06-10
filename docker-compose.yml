@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./metrics:/app/metrics
+
+  mlflow-ui:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./mlruns:/app/mlruns
+    ports:
+      - "5000:5000"
+    command: >
+      sh -c "pip install mlflow --quiet &&
+             mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri /app/mlruns"
