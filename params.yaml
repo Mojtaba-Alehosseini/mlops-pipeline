@@ -1,0 +1,16 @@
+prepare:
+  n_samples: 5000
+  n_features: 20
+  seed: 42
+  test_size: 0.20
+
+train:
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.1
+  random_state: 42
+  num_leaves: 15
+
+promote:
+  metric: roc_auc
+  min_improvement: 0.0   # promote if new >= prod (equal is acceptable for first push)

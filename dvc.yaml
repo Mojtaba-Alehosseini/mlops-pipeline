@@ -1,0 +1,34 @@
+stages:
+  prepare:
+    cmd: python src/pipeline/prepare.py
+    deps:
+      - src/pipeline/prepare.py
+    params:
+      - prepare
+    outs:
+      - data/train.csv
+      - data/test.csv
+
+  train:
+    cmd: python src/pipeline/train.py
+    deps:
+      - src/pipeline/train.py
+      - data/train.csv
+    params:
+      - train
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics/train_metrics.json:
+          cache: false
+
+  evaluate:
+    cmd: python src/pipeline/evaluate.py
+    deps:
+      - src/pipeline/evaluate.py
+      - models/model.pkl
+      - data/test.csv
+    outs: []
+    metrics:
+      - metrics/eval.json:
+          cache: false
