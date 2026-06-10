@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Projects/Daily%20usage/mojtaba%20cv/Project%20for%20resume/mlops-pipeline/mlruns/916605493807028187/5c355668799a4a64a738c9459e016c24/artifacts
+end_time: 1781063486253
+entry_point_name: ''
+experiment_id: '916605493807028187'
+lifecycle_stage: active
+run_id: 5c355668799a4a64a738c9459e016c24
+run_name: train
+run_uuid: 5c355668799a4a64a738c9459e016c24
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1781063477187
+status: 3
+tags: []
+user_id: aleho
