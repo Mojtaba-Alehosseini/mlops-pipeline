@@ -11,7 +11,7 @@ from pathlib import Path
 import joblib
 import mlflow
 import pandas as pd
-from sklearn.metrics import accuracy_score, roc_auc_score
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
 
 ROOT = Path(__file__).parents[2]
 DATA_DIR = ROOT / "data"
@@ -36,8 +36,17 @@ def evaluate() -> dict:
     pred = (prob >= 0.5).astype(int)
     roc_auc = float(roc_auc_score(y, prob))
     accuracy = float(accuracy_score(y, pred))
+    f1 = float(f1_score(y, pred, zero_division=0))
+    precision = float(precision_score(y, pred, zero_division=0))
+    recall = float(recall_score(y, pred, zero_division=0))
 
-    metrics = {"roc_auc": round(roc_auc, 4), "accuracy": round(accuracy, 4)}
+    metrics = {
+        "roc_auc": round(roc_auc, 4),
+        "accuracy": round(accuracy, 4),
+        "f1": round(f1, 4),
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+    }
 
     # log to the same MLflow run as train.py
     run_id_path = ROOT / "metrics" / "run_id.txt"
@@ -48,7 +57,7 @@ def evaluate() -> dict:
             mlflow.sklearn.log_model(clf, artifact_path="model")
 
     METRICS_PATH.write_text(json.dumps(metrics, indent=2))
-    print(f"Test  ROC-AUC={roc_auc:.4f}  accuracy={accuracy:.4f}")
+    print(f"Test  ROC-AUC={roc_auc:.4f}  acc={accuracy:.4f}  F1={f1:.4f}  P={precision:.4f}  R={recall:.4f}")
     return metrics
 
 

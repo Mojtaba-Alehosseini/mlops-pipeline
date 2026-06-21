@@ -51,6 +51,20 @@ def test_eval_json_has_accuracy(pipeline_outputs):
     assert 0.5 < metrics["accuracy"] <= 1.0
 
 
+def test_eval_json_has_f1(pipeline_outputs):
+    metrics = json.loads(pipeline_outputs["eval"].read_text())
+    assert "f1" in metrics
+    assert 0.0 <= metrics["f1"] <= 1.0
+
+
+def test_eval_json_has_precision_and_recall(pipeline_outputs):
+    metrics = json.loads(pipeline_outputs["eval"].read_text())
+    assert "precision" in metrics
+    assert "recall" in metrics
+    assert 0.0 <= metrics["precision"] <= 1.0
+    assert 0.0 <= metrics["recall"] <= 1.0
+
+
 def test_model_prediction(pipeline_outputs):
     """Model loads and produces predictions."""
     import joblib

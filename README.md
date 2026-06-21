@@ -11,6 +11,9 @@ only when it strictly beats the registered production model.
 |---|---|
 | Test ROC-AUC | **0.9243** |
 | Test accuracy | **0.829** |
+| Test F1 | **0.8278** |
+| Test precision | 0.8171 |
+| Test recall | 0.8388 |
 | Train ROC-AUC | 0.9885 |
 | Dataset | 5,000 synthetic samples, 20 features |
 | Promotion gate | new AUC ≥ prod AUC or no prod model |
@@ -126,3 +129,7 @@ promote:
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+*Built by [Mojtaba Alehosseini](https://github.com/Mojtaba-Alehosseini) — data scientist.*
