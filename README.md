@@ -75,14 +75,14 @@ Logs params, train AUC, and the model artefact to an MLflow run.
 Writes `metrics/run_id.txt` so evaluate.py can append to the same run.
 
 ### evaluate.py
-Scores the held-out test set, logs metrics to the existing MLflow run,  
-and writes `metrics/eval.json` — the single source of truth for the promotion gate.
+Scores the held-out test set, logs metrics to the existing MLflow run, and writes  
+`metrics/eval.json`, which is the single source of truth for the promotion gate.
 
 ### promote.py
-Reads `metrics/eval.json`, registers the model in the MLflow Model Registry,  
-and applies the `prod` alias (MLflow 2.9+ aliases API — the deprecated  
-Staging/Production stage API is not used).  Exits 1 if the new model does not  
-improve on the prod model; CI uses this exit code to block the pipeline.
+Reads `metrics/eval.json`, registers the model in the MLflow Model Registry, and applies  
+the `prod` alias. It uses the MLflow 2.9+ aliases API, not the deprecated Staging/Production  
+stage API. Exits 1 when the new model fails to improve on prod, and CI uses that exit code  
+to block the pipeline.
 
 ## CI/CD
 
@@ -97,13 +97,13 @@ improve on the prod model; CI uses this exit code to block the pipeline.
 
 ```bash
 pytest -q
-# 14 passed
+# 16 passed
 ```
 
 Three test modules:
-- `test_prepare.py` — data shape, binary target, determinism
-- `test_promote.py` — promotion gate logic (no-prod, worse, better, missing file)
-- `test_pipeline.py` — integration: prepare→train→evaluate, artefacts, predictions
+- `test_prepare.py` covers data shape, binary target, and determinism
+- `test_promote.py` covers the promotion gate logic (no prod model, worse, better, missing file)
+- `test_pipeline.py` is the integration test: prepare → train → evaluate, artefacts, predictions
 
 ## Params
 
@@ -128,8 +128,8 @@ promote:
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 ---
 
-*Built by [Mojtaba Alehosseini](https://github.com/Mojtaba-Alehosseini) — data scientist.*
+Built by [Mojtaba Alehosseini](https://github.com/Mojtaba-Alehosseini), data scientist.
